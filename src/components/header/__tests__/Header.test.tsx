@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import { beforeAll, describe, expect, it, vi, type Mock } from "vitest";
 import { userEvent } from '@testing-library/user-event'
 import Header from '../Header'
+import { ThemeProvider } from '../ThemeContext'
 
 describe('Header.tsx', () => {
     beforeAll(() => {
@@ -17,11 +18,15 @@ describe('Header.tsx', () => {
             const localStorageMock = localStorage;
             (localStorageMock.getItem as Mock).mockReturnValue('true');
 
-            render(<Header />)
+            render(
+                <ThemeProvider>
+                    <Header />
+                </ThemeProvider>
+            )
 
             expect(localStorageMock.getItem).toHaveBeenCalledWith('darkMode');
-            expect(screen.getByRole('button', { name: /Toggle dark mode/ })).toBeInTheDocument()
-            expect(screen.getByRole('button', { name: /Toggle dark mode/ })).toHaveTextContent('Light')
+            expect(screen.getByTestId('theme-toggle-button')).toBeInTheDocument()
+            expect(screen.getByTestId('theme-toggle-button')).toHaveTextContent('Light')
         });
 
         it('toggles dark mode when button is clicked', async () => {
@@ -29,15 +34,19 @@ describe('Header.tsx', () => {
             const localStorageMock = localStorage;
             (localStorageMock.getItem as Mock).mockReturnValue('true');
 
-            render(<Header />);
+            render(
+                <ThemeProvider>
+                    <Header />
+                </ThemeProvider>
+            );
 
-            const toggleButton = screen.getByRole('button', { name: /Toggle dark mode/ });
-            expect(screen.getByRole('button', { name: /Toggle dark mode/ })).toHaveTextContent('Light')
+            const toggleButton = screen.getByTestId('theme-toggle-button');
+            expect(screen.getByTestId('theme-toggle-button')).toHaveTextContent('Light')
             await user.click(toggleButton);
 
             await waitFor(() => {
                 expect(localStorageMock.setItem).toHaveBeenCalledWith('darkMode', 'true');
-                expect(screen.getByRole('button', { name: /Toggle dark mode/ })).toHaveTextContent('Dark')
+                expect(screen.getByTestId('theme-toggle-button')).toHaveTextContent('Dark')
             });
         });
     });

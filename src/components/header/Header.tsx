@@ -12,6 +12,7 @@ const Header = () => {
             <button
                 onClick={toggleDarkMode}
                 aria-label="Toggle dark mode"
+                data-testid="theme-toggle-button"
             >
                 {darkMode ? 'Light' : 'Dark'}
             </button>
