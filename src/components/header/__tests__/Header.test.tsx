@@ -1,9 +1,9 @@
-import { /*render,*/ screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { beforeAll, describe, expect, it, vi, type Mock } from "vitest";
 import { userEvent } from '@testing-library/user-event'
-// import Header from '../Header'
+import Header from '../Header'
 
-describe.skip('Header.tsx', () => {
+describe('Header.tsx', () => {
     beforeAll(() => {
         const localStorageMock = {
             getItem: vi.fn(),
@@ -17,7 +17,7 @@ describe.skip('Header.tsx', () => {
             const localStorageMock = localStorage;
             (localStorageMock.getItem as Mock).mockReturnValue('true');
 
-            // render(<Header />)
+            render(<Header />)
 
             expect(localStorageMock.getItem).toHaveBeenCalledWith('darkMode');
             expect(screen.getByRole('button', { name: /Toggle dark mode/ })).toBeInTheDocument()
@@ -29,13 +29,15 @@ describe.skip('Header.tsx', () => {
             const localStorageMock = localStorage;
             (localStorageMock.getItem as Mock).mockReturnValue('true');
 
-            // render(<Header />);
+            render(<Header />);
 
-            const toggleButton = screen.getByRole('button', { name: /toggle dark mode/i });
+            const toggleButton = screen.getByRole('button', { name: /Toggle dark mode/ });
+            expect(screen.getByRole('button', { name: /Toggle dark mode/ })).toHaveTextContent('Light')
             await user.click(toggleButton);
 
             await waitFor(() => {
                 expect(localStorageMock.setItem).toHaveBeenCalledWith('darkMode', 'true');
+                expect(screen.getByRole('button', { name: /Toggle dark mode/ })).toHaveTextContent('Dark')
             });
         });
     });
